@@ -5,7 +5,7 @@ export function Button({ className, ...props }: ComponentProps<'button'>) {
   return (
     <button
       className={cn(
-        'inline-flex min-h-12 items-center justify-center border border-white bg-transparent px-6 py-3 text-xs font-extrabold uppercase tracking-[0.22em] text-white transition-colors hover:bg-white hover:text-black disabled:border-zinc-700 disabled:text-zinc-500',
+        'inline-flex min-h-10 items-center justify-center rounded-lg bg-[var(--primary)] px-5 py-2.5 text-sm font-medium text-[var(--on-dark)] transition-colors hover:bg-[var(--primary-active)] disabled:cursor-not-allowed disabled:bg-[var(--surface-elevated)] disabled:text-[var(--muted-soft)]',
         className,
       )}
       {...props}

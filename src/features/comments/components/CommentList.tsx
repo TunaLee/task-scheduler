@@ -38,7 +38,7 @@ export function CommentList({ comments, currentUserId }: CommentListProps) {
           <div key={comment.id} className="m-card p-4 md:p-5">
             <div className="mb-3 flex items-center justify-between gap-3">
               <div className="text-sm text-[var(--body)]">
-                <span className="font-medium uppercase tracking-[0.08em] text-white">{formatUser(comment.author)}</span>
+                <span className="font-medium text-[var(--foreground)]">{formatUser(comment.author)}</span>
                 <span className="ml-2">{comment.createdAt.toLocaleString('ko-KR')}</span>
               </div>
               {canManage && <DeleteCommentButton action={deleteAction} />}

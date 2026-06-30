@@ -28,7 +28,7 @@ export default function LoginPage() {
             </div>
             <p className="mt-6 text-sm text-[var(--body)]">
               No account yet?{' '}
-              <Link href="/signup" className="font-bold uppercase tracking-[0.18em] text-white">
+              <Link href="/signup" className="font-medium text-[var(--primary)] hover:underline">
                 Create one
               </Link>
             </p>

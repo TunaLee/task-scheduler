@@ -1,28 +1,47 @@
 @import 'tailwindcss';
 
 :root {
-  --background: #000000;
-  --foreground: #ffffff;
-  --surface-soft: #0d0d0d;
-  --surface-card: #1a1a1a;
-  --surface-elevated: #262626;
-  --hairline: #3c3c3c;
-  --hairline-strong: #262626;
-  --body: #bbbbbb;
-  --body-strong: #e6e6e6;
-  --muted: #7e7e7e;
-  --m-blue-light: #0066b1;
-  --m-blue-dark: #1c69d4;
-  --m-red: #e22718;
-  --danger: #c91f13;
-  --success: #0fa336;
+  /* Surfaces — warm cream canvas */
+  --background: #faf9f5;
+  --foreground: #141413;
+  --surface-soft: #f5f0e8;
+  --surface-card: #efe9de;
+  --surface-elevated: #e8e0d2;
+  --surface-dark: #181715;
+  --surface-dark-elevated: #252320;
+
+  /* Hairlines */
+  --hairline: #e6dfd8;
+  --hairline-strong: #d9d0c2;
+
+  /* Text */
+  --body: #3d3d3a;
+  --body-strong: #252523;
+  --muted: #6c6a64;
+  --muted-soft: #8e8b82;
+  --on-dark: #faf9f5;
+  --on-dark-soft: #a09d96;
+
+  /* Brand & accents */
+  --primary: #cc785c;
+  --primary-active: #a9583e;
+  --accent-teal: #5db8a6;
+  --accent-amber: #e8a55a;
+
+  /* Semantic */
+  --danger: #c64545;
+  --m-red: #c64545;
+  --success: #5db872;
+  --warning: #d4a017;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: Inter, "Segoe UI", Arial, Helvetica, sans-serif;
-  --font-mono: "Courier New", Courier, monospace;
+  --color-primary: var(--primary);
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: var(--font-cormorant), 'Tiempos Headline', Garamond, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', 'Courier New', Courier, monospace;
 }
 
 * {
@@ -35,24 +54,11 @@ html {
 
 body {
   min-height: 100vh;
-  background:
-    radial-gradient(circle at top right, rgba(255, 255, 255, 0.06), transparent 24%),
-    linear-gradient(135deg, rgba(255, 255, 255, 0.04), transparent 18%),
-    linear-gradient(to bottom, #000000, #050505 22%, #000000 100%);
+  background: var(--background);
   color: var(--foreground);
-  font-family: Inter, "Segoe UI", Arial, Helvetica, sans-serif;
-  font-weight: 300;
-}
-
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  background:
-    linear-gradient(120deg, transparent 0 49.4%, rgba(255, 255, 255, 0.06) 49.5%, transparent 50%),
-    linear-gradient(90deg, transparent 0 15%, rgba(0, 102, 177, 0.22) 15% 15.2%, rgba(28, 105, 212, 0.22) 15.2% 15.4%, rgba(226, 39, 24, 0.22) 15.4% 15.6%, transparent 15.6% 100%);
-  opacity: 0.9;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
 }
 
 a {
@@ -68,116 +74,99 @@ textarea {
 }
 
 ::selection {
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(204, 120, 92, 0.18);
 }
 
-.m-shell {
-  position: relative;
-  overflow: hidden;
-}
-
-.m-shell::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    repeating-linear-gradient(
-      135deg,
-      rgba(255, 255, 255, 0.02) 0,
-      rgba(255, 255, 255, 0.02) 1px,
-      transparent 1px,
-      transparent 22px
-    );
-  opacity: 0.3;
-}
-
-.m-hero-panel {
-  position: relative;
-  overflow: hidden;
-  border: 1px solid var(--hairline);
-  background:
-    radial-gradient(circle at 78% 30%, rgba(255, 255, 255, 0.08), transparent 20%),
-    linear-gradient(145deg, #050505 0%, #111111 45%, #030303 100%);
-}
-
-.m-hero-panel::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(110deg, transparent 0 58%, rgba(255, 255, 255, 0.08) 58.2%, transparent 58.5%),
-    linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.25));
-  pointer-events: none;
-}
-
-.m-stripe {
-  height: 4px;
-  width: 100%;
-  background: linear-gradient(
-    90deg,
-    var(--m-blue-light) 0 33.333%,
-    var(--m-blue-dark) 33.333% 66.666%,
-    var(--m-red) 66.666% 100%
-  );
-}
-
-.m-kicker {
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--body);
-}
-
+/* Editorial display headlines — Cormorant Garamond serif */
 .m-display-xl,
 .m-display-lg,
 .m-display-md,
 .m-display-sm {
-  text-transform: uppercase;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 0.95;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  color: var(--foreground);
+  text-wrap: balance;
 }
 
 .m-display-xl {
-  font-size: clamp(3.4rem, 8vw, 5.4rem);
+  font-size: clamp(2.8rem, 6vw, 4rem);
+  line-height: 1.04;
 }
 
 .m-display-lg {
-  font-size: clamp(2.6rem, 5vw, 4rem);
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  line-height: 1.1;
 }
 
 .m-display-md {
-  font-size: clamp(2rem, 3vw, 2.8rem);
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  line-height: 1.15;
 }
 
 .m-display-sm {
-  font-size: clamp(1.5rem, 2vw, 2rem);
+  font-size: clamp(1.4rem, 2vw, 1.75rem);
+  line-height: 1.2;
+}
+
+/* Small uppercase eyebrow / category tag */
+.m-kicker {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
 .m-body {
   color: var(--body);
-  line-height: 1.65;
+  line-height: 1.6;
 }
 
 .m-body-strong {
   color: var(--body-strong);
 }
 
-.m-card {
-  border: 1px solid var(--hairline);
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 26%),
-    var(--surface-card);
+/* Coral brand bar — replaces the old tricolor stripe */
+.m-stripe {
+  height: 4px;
+  width: 100%;
+  border-radius: 9999px;
+  background: var(--primary);
 }
 
+/* Neutral container shell (no decorative overlay in editorial theme) */
+.m-shell {
+  position: relative;
+}
+
+/* Hero band — soft cream surface card */
+.m-hero-panel {
+  position: relative;
+  border: 1px solid var(--hairline);
+  border-radius: 16px;
+  background: var(--surface-card);
+}
+
+/* Content / feature card */
+.m-card {
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  background: var(--surface-card);
+}
+
+/* Stat grid — hairline-separated cream cells */
 .m-meta-grid {
   display: grid;
   gap: 1px;
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  overflow: hidden;
   background: var(--hairline);
 }
 
 .m-meta-grid > * {
-  background: var(--surface-soft);
+  background: var(--surface-card);
 }

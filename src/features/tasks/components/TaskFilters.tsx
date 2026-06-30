@@ -19,7 +19,7 @@ export function TaskFilters({ values }: TaskFiltersProps) {
       <select
         name="status"
         defaultValue={values.status ?? ''}
-        className="border border-[var(--hairline)] bg-[var(--surface-card)] px-4 py-3 text-sm text-white focus:border-white focus:outline-none"
+        className="rounded-lg border border-[var(--hairline-strong)] bg-[var(--background)] px-3.5 py-2.5 text-sm text-[var(--foreground)] focus:border-[var(--primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/15"
       >
         <option value="">All statuses</option>
         {TASK_STATUSES.map((status) => (
@@ -32,7 +32,7 @@ export function TaskFilters({ values }: TaskFiltersProps) {
       <select
         name="scope"
         defaultValue={values.scope ?? 'all'}
-        className="border border-[var(--hairline)] bg-[var(--surface-card)] px-4 py-3 text-sm text-white focus:border-white focus:outline-none"
+        className="rounded-lg border border-[var(--hairline-strong)] bg-[var(--background)] px-3.5 py-2.5 text-sm text-[var(--foreground)] focus:border-[var(--primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/15"
       >
         {TASK_LIST_SCOPES.map((scope) => (
           <option key={scope} value={scope}>
@@ -45,7 +45,7 @@ export function TaskFilters({ values }: TaskFiltersProps) {
         <select
           name="sort"
           defaultValue={values.sort ?? 'updatedAt-desc'}
-          className="w-full border border-[var(--hairline)] bg-[var(--surface-card)] px-4 py-3 text-sm text-white focus:border-white focus:outline-none"
+          className="w-full rounded-lg border border-[var(--hairline-strong)] bg-[var(--background)] px-3.5 py-2.5 text-sm text-[var(--foreground)] focus:border-[var(--primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/15"
         >
           {TASK_LIST_SORTS.map((sort) => (
             <option key={sort} value={sort}>

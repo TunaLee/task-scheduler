@@ -27,7 +27,7 @@ export default async function DashboardPage() {
       <section className="m-meta-grid md:grid-cols-3">
         <div className="p-6">
           <p className="m-kicker">Driver</p>
-          <p className="mt-5 text-2xl font-semibold uppercase tracking-[-0.03em]">
+          <p className="mt-4 font-serif text-2xl text-[var(--foreground)]">
             {user.name ?? 'Anonymous'}
           </p>
         </div>

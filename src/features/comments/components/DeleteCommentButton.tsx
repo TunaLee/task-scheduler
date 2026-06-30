@@ -8,7 +8,7 @@ function DeleteCommentSubmit() {
   return (
     <Button
       type="submit"
-      className="bg-transparent px-0 py-0 text-red-600 hover:bg-transparent hover:text-red-700"
+      className="min-h-0 bg-transparent px-0 py-0 text-sm font-medium text-[var(--danger)] hover:bg-transparent hover:text-[#a83636] disabled:bg-transparent"
       disabled={pending}
     >
       {pending ? 'Deleting...' : 'Delete'}

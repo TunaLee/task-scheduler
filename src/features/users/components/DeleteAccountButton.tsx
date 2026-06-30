@@ -13,7 +13,7 @@ export function DeleteAccountButton() {
         }
       }}
     >
-      <Button type="submit" className="w-full border-[var(--m-red)] text-[var(--m-red)] hover:bg-[var(--m-red)] hover:text-white">
+      <Button type="submit" className="w-full border border-[var(--danger)] bg-transparent text-[var(--danger)] hover:bg-[var(--danger)] hover:text-[var(--on-dark)]">
         Delete account
       </Button>
     </form>

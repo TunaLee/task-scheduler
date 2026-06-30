@@ -20,10 +20,12 @@ export function TaskList({ tasks }: { tasks: TaskListItem[] }) {
   return (
     <div className="grid gap-6 xl:grid-cols-2">
       {tasks.map((task) => (
-        <Link key={task.id} href={`/tasks/${task.id}`} className="m-card group block overflow-hidden">
-          <div className="h-2 w-full bg-black">
-            <div className="m-stripe opacity-80 transition-opacity group-hover:opacity-100" />
-          </div>
+        <Link
+          key={task.id}
+          href={`/tasks/${task.id}`}
+          className="m-card group block overflow-hidden transition-colors hover:border-[var(--primary)]"
+        >
+          <div className="h-1 w-full bg-[var(--primary)] opacity-0 transition-opacity group-hover:opacity-100" />
           <div className="m-shell p-6 md:p-7">
             <div className="relative z-10 space-y-5">
               <div className="flex items-start justify-between gap-4">

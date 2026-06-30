@@ -51,7 +51,7 @@ export default async function TaskDetailPage({
             <div className="flex gap-2">
               {canEdit && (
                 <Link href={`/tasks/${task.id}/edit`}>
-                  <Button className="border-[var(--hairline)] text-[var(--body)] hover:border-white hover:text-black">
+                  <Button className="border border-[var(--hairline-strong)] bg-[var(--background)] text-[var(--foreground)] hover:bg-[var(--surface-soft)]">
                     Edit task
                   </Button>
                 </Link>
@@ -93,7 +93,7 @@ export default async function TaskDetailPage({
               <select
                 name="status"
                 defaultValue={task.status}
-                className="border border-[var(--hairline)] bg-[var(--surface-card)] px-4 py-3 text-sm text-white focus:border-white focus:outline-none"
+                className="rounded-lg border border-[var(--hairline-strong)] bg-[var(--background)] px-3.5 py-2.5 text-sm text-[var(--foreground)] focus:border-[var(--primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/15"
               >
                 {TASK_STATUSES.map((status) => (
                   <option key={status} value={status}>

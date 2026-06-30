@@ -32,7 +32,7 @@ export function TaskForm({ action, defaultValues, users, submitLabel }: TaskForm
 
   return (
     <form action={formAction} className="space-y-6">
-      {state?.error && <p className="text-sm text-[var(--m-red)]">{state.error}</p>}
+      {state?.error && <p className="text-sm text-[var(--danger)]">{state.error}</p>}
 
       <div>
         <Label htmlFor="title">Task title</Label>
@@ -47,7 +47,7 @@ export function TaskForm({ action, defaultValues, users, submitLabel }: TaskForm
           name="description"
           defaultValue={defaultValues?.description ?? ''}
           rows={6}
-          className="w-full border border-[var(--hairline)] bg-[var(--surface-card)] px-4 py-3 text-sm font-light text-white placeholder:text-[var(--muted)] focus:border-white focus:outline-none"
+          className="w-full rounded-lg border border-[var(--hairline-strong)] bg-[var(--background)] px-3.5 py-2.5 text-sm text-[var(--foreground)] placeholder:text-[var(--muted-soft)] focus:border-[var(--primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/15"
         />
         <FieldError messages={state?.fieldErrors?.description} />
       </div>
@@ -59,7 +59,7 @@ export function TaskForm({ action, defaultValues, users, submitLabel }: TaskForm
             id="status"
             name="status"
             defaultValue={defaultValues?.status ?? 'TODO'}
-            className="w-full border border-[var(--hairline)] bg-[var(--surface-card)] px-4 py-3 text-sm text-white focus:border-white focus:outline-none"
+            className="w-full rounded-lg border border-[var(--hairline-strong)] bg-[var(--background)] px-3.5 py-2.5 text-sm text-[var(--foreground)] focus:border-[var(--primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/15"
           >
             {TASK_STATUSES.map((status) => (
               <option key={status} value={status}>
@@ -72,18 +72,18 @@ export function TaskForm({ action, defaultValues, users, submitLabel }: TaskForm
 
         <div className="space-y-2">
           <Label>Assignees</Label>
-          <div className="grid gap-2 border border-[var(--hairline)] bg-[var(--surface-card)] p-4">
+          <div className="grid gap-1 rounded-lg border border-[var(--hairline-strong)] bg-[var(--background)] p-2">
             {users.map((user) => (
               <label
                 key={user.id}
-                className="flex items-center gap-3 border border-transparent px-3 py-2 text-sm text-[var(--body)] hover:border-[var(--hairline)] hover:text-white"
+                className="flex items-center gap-3 rounded-md px-3 py-2 text-sm text-[var(--body)] transition-colors hover:bg-[var(--surface-soft)] hover:text-[var(--foreground)]"
               >
                 <input
                   type="checkbox"
                   name="assigneeIds"
                   value={user.id}
                   defaultChecked={selectedAssigneeIds.has(user.id)}
-                  className="h-4 w-4 accent-white"
+                  className="h-4 w-4 accent-[var(--primary)]"
                 />
                 <span>{user.name || user.email}</span>
               </label>

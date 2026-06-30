@@ -6,94 +6,115 @@ export default async function HomePage() {
   const user = await getCurrentUser()
 
   return (
-    <main className="space-y-24 pb-24">
-      <section className="m-shell border-b border-[var(--hairline)] px-6 pb-16 pt-6 md:px-10 md:pb-24 md:pt-8">
-        <div className="mx-auto max-w-7xl space-y-6">
-          <div className="flex items-center justify-between gap-4 border-b border-[var(--hairline)] pb-4">
-            <div className="flex items-center gap-4">
-              <div className="w-20">
-                <div className="m-stripe" />
-              </div>
-              <p className="m-kicker">Task Tool / M Series</p>
-            </div>
-            <div className="text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--muted)]">
-              Collaborative Surface
+    <main className="pb-24">
+      <header className="px-6 py-5 md:px-10">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
+          <div className="flex items-center gap-2.5">
+            <span className="text-lg text-[var(--primary)]" aria-hidden="true">
+              ✳
+            </span>
+            <span className="font-serif text-xl font-medium text-[var(--foreground)]">Task Tool</span>
+          </div>
+          <div className="flex items-center gap-3">
+            {user ? (
+              <Link href="/tasks">
+                <Button>Open tasks</Button>
+              </Link>
+            ) : (
+              <>
+                <Link
+                  href="/login"
+                  className="text-sm font-medium text-[var(--body-strong)] transition-colors hover:text-[var(--primary)]"
+                >
+                  Sign in
+                </Link>
+                <Link href="/signup">
+                  <Button>Try Task Tool</Button>
+                </Link>
+              </>
+            )}
+          </div>
+        </div>
+      </header>
+
+      <section className="px-6 pt-12 md:px-10 md:pt-20">
+        <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-[1.05fr_0.95fr] md:items-center">
+          <div className="space-y-6">
+            <span className="m-kicker">Thoughtful task management</span>
+            <h1 className="m-display-xl max-w-2xl text-pretty">
+              Plan, assign, and finish work with a clear head.
+            </h1>
+            <p className="max-w-xl text-lg leading-relaxed text-[var(--body)]">
+              A warm, editorial workspace for organizing tasks, sharing ownership, and keeping the
+              conversation attached to the work itself.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <Link href={user ? '/tasks' : '/signup'}>
+                <Button>{user ? 'Open your tasks' : 'Get started'}</Button>
+              </Link>
+              {!user && (
+                <Link href="/login">
+                  <Button className="border border-[var(--hairline-strong)] bg-[var(--background)] text-[var(--foreground)] hover:bg-[var(--surface-soft)]">
+                    Sign in
+                  </Button>
+                </Link>
+              )}
             </div>
           </div>
 
-          <div className="m-hero-panel px-6 py-12 md:px-12 md:py-20">
-            <div className="relative z-10 grid gap-12 md:grid-cols-[1.15fr_0.85fr] md:items-end">
-              <div className="space-y-6">
-                <p className="m-kicker">High precision / dark editorial / track-inspired</p>
-                <h1 className="m-display-xl max-w-4xl">Drive every task like race day.</h1>
-                <p className="max-w-2xl text-lg font-light text-[var(--body-strong)]">
-                  A near-black command surface for planning, assigning, and finishing work with
-                  disciplined focus.
+          <div className="m-hero-panel p-8 md:p-10">
+            <p className="m-kicker">What you get</p>
+            <ul className="mt-6 space-y-5">
+              <li className="border-b border-[var(--hairline)] pb-5">
+                <p className="font-serif text-xl text-[var(--foreground)]">A calm, focused canvas</p>
+                <p className="m-body mt-1.5 text-sm">
+                  Warm cream surfaces and editorial type keep attention on the work, not the chrome.
                 </p>
-                <div className="flex flex-wrap gap-3">
-                  <Link href={user ? '/tasks' : '/login'}>
-                    <Button>{user ? 'Open task grid' : 'Enter command center'}</Button>
-                  </Link>
-                  {!user && (
-                    <Link href="/signup">
-                      <Button className="border-[var(--hairline)] text-[var(--body)] hover:border-white hover:text-black">
-                        Create account
-                      </Button>
-                    </Link>
-                  )}
-                </div>
-              </div>
-
-              <div className="space-y-4 border border-[var(--hairline)] bg-black/60 p-6 backdrop-blur-sm">
-                <div className="m-kicker">System signature</div>
-                <ul className="space-y-4 text-sm text-[var(--body)]">
-                  <li className="border-b border-[var(--hairline)] pb-4">
-                    Full-black canvas with editorial contrast and disciplined chrome.
-                  </li>
-                  <li className="border-b border-[var(--hairline)] pb-4">
-                    Heavy uppercase display paired with light body copy.
-                  </li>
-                  <li className="pb-1">M tricolor reserved for stripes, markers, and active edges.</li>
-                </ul>
-              </div>
-            </div>
+              </li>
+              <li className="border-b border-[var(--hairline)] pb-5">
+                <p className="font-serif text-xl text-[var(--foreground)]">Clear ownership</p>
+                <p className="m-body mt-1.5 text-sm">
+                  Assign owners, shift status, and always know who is driving each task.
+                </p>
+              </li>
+              <li>
+                <p className="font-serif text-xl text-[var(--foreground)]">Conversation in context</p>
+                <p className="m-body mt-1.5 text-sm">
+                  Every comment stays anchored to the task it belongs to.
+                </p>
+              </li>
+            </ul>
           </div>
         </div>
       </section>
 
-      <section className="px-6 md:px-10">
+      <section className="px-6 pt-24 md:px-10">
         <div className="mx-auto max-w-7xl space-y-10">
-          <div className="flex items-end justify-between gap-4">
-            <div>
-              <p className="m-kicker">Core bands</p>
-              <h2 className="m-display-lg mt-3">Built for velocity, not clutter.</h2>
-            </div>
-            <div className="hidden w-28 md:block">
-              <div className="m-stripe" />
-            </div>
+          <div className="max-w-2xl space-y-3">
+            <span className="m-kicker">Built for momentum</span>
+            <h2 className="m-display-lg text-pretty">Everything you need, nothing you don&apos;t.</h2>
           </div>
 
           <div className="grid gap-6 md:grid-cols-3">
-            <article className="m-card p-6">
-              <p className="m-kicker">01 / Task control</p>
-              <h3 className="m-display-sm mt-4">Assign owners. Shift status. Finish clean.</h3>
-              <p className="m-body mt-4">
-                Run every task through a sharp, high-contrast workflow without ornamental noise.
+            <article className="m-card p-8">
+              <p className="m-kicker">Task control</p>
+              <h3 className="m-display-sm mt-3">Assign, track, finish</h3>
+              <p className="m-body mt-3">
+                Move every task through a clear workflow without ornamental noise.
               </p>
             </article>
-            <article className="m-card p-6">
-              <p className="m-kicker">02 / Dark editorial</p>
-              <h3 className="m-display-sm mt-4">Minimal chrome, aggressive hierarchy.</h3>
-              <p className="m-body mt-4">
-                White type, zero-radius geometry, and hairline structure keep attention on the
-                work.
+            <article className="m-card p-8">
+              <p className="m-kicker">Editorial clarity</p>
+              <h3 className="m-display-sm mt-3">Calm by design</h3>
+              <p className="m-body mt-3">
+                A warm cream canvas and considered type keep your attention where it matters.
               </p>
             </article>
-            <article className="m-card p-6">
-              <p className="m-kicker">03 / Team comments</p>
-              <h3 className="m-display-sm mt-4">Conversation stays on the task line.</h3>
-              <p className="m-body mt-4">
-                Every comment stays anchored to execution, ownership, and movement toward done.
+            <article className="m-card p-8">
+              <p className="m-kicker">Team comments</p>
+              <h3 className="m-display-sm mt-3">Talk on the task line</h3>
+              <p className="m-body mt-3">
+                Discussion stays attached to execution, ownership, and progress toward done.
               </p>
             </article>
           </div>

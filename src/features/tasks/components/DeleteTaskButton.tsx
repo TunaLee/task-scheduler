@@ -8,7 +8,7 @@ function DeleteTaskSubmit() {
   return (
     <Button
       type="submit"
-      className="border-[var(--m-red)] text-[var(--m-red)] hover:bg-[var(--m-red)] hover:text-white"
+      className="border border-[var(--danger)] bg-transparent text-[var(--danger)] hover:bg-[var(--danger)] hover:text-[var(--on-dark)]"
       disabled={pending}
     >
       {pending ? 'Deleting...' : 'Delete task'}
