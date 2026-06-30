@@ -1,0 +1,183 @@
+@import 'tailwindcss';
+
+:root {
+  --background: #000000;
+  --foreground: #ffffff;
+  --surface-soft: #0d0d0d;
+  --surface-card: #1a1a1a;
+  --surface-elevated: #262626;
+  --hairline: #3c3c3c;
+  --hairline-strong: #262626;
+  --body: #bbbbbb;
+  --body-strong: #e6e6e6;
+  --muted: #7e7e7e;
+  --m-blue-light: #0066b1;
+  --m-blue-dark: #1c69d4;
+  --m-red: #e22718;
+  --danger: #c91f13;
+  --success: #0fa336;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: Inter, "Segoe UI", Arial, Helvetica, sans-serif;
+  --font-mono: "Courier New", Courier, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--background);
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top right, rgba(255, 255, 255, 0.06), transparent 24%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.04), transparent 18%),
+    linear-gradient(to bottom, #000000, #050505 22%, #000000 100%);
+  color: var(--foreground);
+  font-family: Inter, "Segoe UI", Arial, Helvetica, sans-serif;
+  font-weight: 300;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(120deg, transparent 0 49.4%, rgba(255, 255, 255, 0.06) 49.5%, transparent 50%),
+    linear-gradient(90deg, transparent 0 15%, rgba(0, 102, 177, 0.22) 15% 15.2%, rgba(28, 105, 212, 0.22) 15.2% 15.4%, rgba(226, 39, 24, 0.22) 15.4% 15.6%, transparent 15.6% 100%);
+  opacity: 0.9;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.m-shell {
+  position: relative;
+  overflow: hidden;
+}
+
+.m-shell::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.02) 0,
+      rgba(255, 255, 255, 0.02) 1px,
+      transparent 1px,
+      transparent 22px
+    );
+  opacity: 0.3;
+}
+
+.m-hero-panel {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  background:
+    radial-gradient(circle at 78% 30%, rgba(255, 255, 255, 0.08), transparent 20%),
+    linear-gradient(145deg, #050505 0%, #111111 45%, #030303 100%);
+}
+
+.m-hero-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(110deg, transparent 0 58%, rgba(255, 255, 255, 0.08) 58.2%, transparent 58.5%),
+    linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.25));
+  pointer-events: none;
+}
+
+.m-stripe {
+  height: 4px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    var(--m-blue-light) 0 33.333%,
+    var(--m-blue-dark) 33.333% 66.666%,
+    var(--m-red) 66.666% 100%
+  );
+}
+
+.m-kicker {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--body);
+}
+
+.m-display-xl,
+.m-display-lg,
+.m-display-md,
+.m-display-sm {
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+}
+
+.m-display-xl {
+  font-size: clamp(3.4rem, 8vw, 5.4rem);
+}
+
+.m-display-lg {
+  font-size: clamp(2.6rem, 5vw, 4rem);
+}
+
+.m-display-md {
+  font-size: clamp(2rem, 3vw, 2.8rem);
+}
+
+.m-display-sm {
+  font-size: clamp(1.5rem, 2vw, 2rem);
+}
+
+.m-body {
+  color: var(--body);
+  line-height: 1.65;
+}
+
+.m-body-strong {
+  color: var(--body-strong);
+}
+
+.m-card {
+  border: 1px solid var(--hairline);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 26%),
+    var(--surface-card);
+}
+
+.m-meta-grid {
+  display: grid;
+  gap: 1px;
+  background: var(--hairline);
+}
+
+.m-meta-grid > * {
+  background: var(--surface-soft);
+}
